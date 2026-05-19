@@ -28,23 +28,46 @@ def add_class(field, css):
     """
     return field.as_widget(attrs={"class": css})
 
+
 @register.filter
-def short(text, length=50):
-    """ 
-    Truncate text to specified length with ellipsis.
+def truncate_chars(text, length=50):
+    """
+    Truncate text to specified length with ellipsis (by characters).
     
-    Shortens text by character or word count. Wrapper around the truncate
+    Shortens text by character count. Wrapper around the truncate
     utility function for use in templates.
 
     Args:
         text: The text to truncate.
-        length: Maximum length (characters or words). Defaults to 50.
+        length: Maximum length in characters. Defaults to 50.
 
     Returns:
         Truncated text with "..." suffix if it exceeds the length.
 
     Example:
-        In template: {{ post.description|short:30 }}
+        In template: {{ post.description|truncate_chars:30 }}
         Output: "This is a long description..."
     """
-    return truncate(text, length)
+    return truncate(text, length, by_words=False)
+
+
+@register.filter
+def truncate_words(text, length=50):
+    """
+    Truncate text to specified word count with ellipsis.
+    
+    Shortens text by word count. Wrapper around the truncate
+    utility function for use in templates.
+
+    Args:
+        text: The text to truncate.
+        length: Maximum number of words. Defaults to 50.
+
+    Returns:
+        Truncated text with "..." suffix if it exceeds the word limit.
+
+    Example:
+        In template: {{ post.description|truncate_words:10 }}
+        Output: "This is a long description that will..."
+    """
+    return truncate(text, length, by_words=True)
