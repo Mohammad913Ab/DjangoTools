@@ -1,0 +1,1 @@
+from .featured_model import FeaturedModel
