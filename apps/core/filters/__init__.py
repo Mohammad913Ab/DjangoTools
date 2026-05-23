@@ -1,4 +1,3 @@
-# core/filters/mixins/__init__.py
 """Public API for core.filters.mixins.
 
 Exports all filter mixin classes for use in Django views and viewsets.

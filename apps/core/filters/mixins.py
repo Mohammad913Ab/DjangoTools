@@ -1,4 +1,3 @@
-# core/filters/mixins/mixin.py
 """Filter mixins for Django views and viewsets.
 
 This module provides a collection of reusable mixin classes for filtering,
@@ -18,8 +17,6 @@ Typical usage example::
 """
 
 from django.db.models import Q
-
-from apps.core.admin.filters import filter_queryset
 
 
 class SearchMixin:

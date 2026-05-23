@@ -1,4 +1,3 @@
-# core/views/base.py
 """Base view classes for Django CRUD operations.
 
 This module provides a set of pre-configured base views that combine

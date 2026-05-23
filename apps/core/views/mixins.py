@@ -1,4 +1,3 @@
-# core/views/mixins.py
 """View mixins for Django class-based views.
 
 Provides reusable behavioral mixins for common view concerns: flash
