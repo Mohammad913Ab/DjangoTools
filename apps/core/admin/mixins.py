@@ -1,7 +1,3 @@
-from io import BytesIO
-import csv
-import qrcode
-
 from django.contrib import admin
 from django.http import HttpResponse, HttpResponseRedirect
 from django.utils.html import format_html
@@ -9,10 +5,15 @@ from django.utils.translation import gettext_lazy as _
 from django.utils import timezone
 from django.conf import settings
 from django.urls import reverse
+from django.db.models import Q
 
+from io import BytesIO
+import csv
+import qrcode
 import jdatetime
 import pytz
 
+from .filters import InputFilter
 
 class DateTimeMixin:
     """Adds Jalali (Shamsi) formatted columns for datetime fields in list display.

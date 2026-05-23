@@ -16,6 +16,14 @@ InputFilter:            Free-text input filter base class.
 NumberRangeFilter:      Numeric range filter (from / to inputs).
 NullOrEmptyFilter:      Sidebar toggle for null-or-empty vs populated fields.
 
+Helpers
+-------
+colored_text:           Styled <span> with color and optional bold.
+badge:                  Pill-shaped badge with background color.
+boolean_icon:           Checkmark or cross icon for boolean values.
+truncate:               Shorten a string with a trailing suffix.
+link:                   Anchor tag with optional new-tab behavior.
+
 Example:
     class ProductAdmin(
         DateTimeMixin,
@@ -46,6 +54,12 @@ from .filters import (
     NumberRangeFilter,
     NullOrEmptyFilter,
 )
+from .helpers import (
+    colored_text,
+    badge,
+    boolean_icon,
+    link
+)
 
 __all__ = [
     # mixins
@@ -60,4 +74,9 @@ __all__ = [
     "InputFilter",
     "NumberRangeFilter",
     "NullOrEmptyFilter",
+    # helpers
+    "colored_text",
+    "badge",
+    "boolean_icon",
+    "link"
 ]
