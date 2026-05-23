@@ -71,3 +71,21 @@ def truncate_words(text, length=50):
         Output: "This is a long description that will..."
     """
     return truncate(text, length, by_words=True)
+
+
+@register.filter
+def get_item(dictionary, key):
+    """
+    Retrieve a value from a dictionary by variable key.
+
+    Args:
+        dictionary: The dict-like object to look up.
+        key: The key to retrieve.
+
+    Returns:
+        The value for ``key``, or ``""`` if not found.
+
+    Example:
+        {{ request.GET|get_item:param_name }}
+    """
+    return dictionary.get(key, "")

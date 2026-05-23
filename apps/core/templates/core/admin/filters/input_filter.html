@@ -1,14 +1,33 @@
 {% load i18n %}
 
-<div class="admin-filter-input">
-    <h3>{{ title }}</h3>
+<h3>{% blocktrans with filter_title=title %} By {{ filter_title }} {% endblocktrans %}</h3>
 
-    <form method="get">
-        <input type="text"
-               name="{{ spec.parameter_name }}"
-               value="{{ spec.value|default:'' }}"
-               placeholder="{% trans 'Search...' %}">
-
-        <button type="submit">{% trans "Apply" %}</button>
+<ul>
+  <li>
+    {% with choices.0 as all_choice %}
+      <a href="{{ all_choice.query_string }}"
+         class="{% if all_choice.selected %}selected{% endif %}">
+        {% trans "All" %}
+      </a>
+    {% endwith %}
+  </li>
+  <li>
+    <form method="get" action="">
+      {% for key, value in request.GET.items %}
+        {% if key != spec.parameter_name %}
+          <input type="hidden" name="{{ key }}" value="{{ value }}" />
+        {% endif %}
+      {% endfor %}
+      <input
+        type="text"
+        name="{{ spec.parameter_name }}"
+        value="{{ spec.value|default:'' }}"
+        placeholder="{% trans 'Search...' %}"
+        style="width: 100%; box-sizing: border-box;"
+      />
+      <button type="submit" style="margin-top: 4px; width: 100%;">
+        {% trans "Apply" %}
+      </button>
     </form>
-</div>
+  </li>
+</ul>

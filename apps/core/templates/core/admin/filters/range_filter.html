@@ -1,0 +1,45 @@
+{% load i18n %}
+{% load core_filters %}
+
+<h3>{% blocktrans with filter_title=title %} By {{ filter_title }} {% endblocktrans %}</h3>
+
+<ul>
+  <li>
+    <form method="get" action="">
+      {% for key, value in request.GET.items %}
+        {% if key != spec.parameter_name|add:"_from" and key != spec.parameter_name|add:"_to" %}
+          <input type="hidden" name="{{ key }}" value="{{ value }}" />
+        {% endif %}
+      {% endfor %}
+
+      <label style="display: block; margin-bottom: 2px;">{% trans "From" %}</label>
+      <input
+        type="number"
+        name="{{ spec.parameter_name }}_from"
+        value="{{ request.GET|get_item:spec.parameter_name|add:'_from'|default:'' }}"
+        placeholder="{% trans 'Min' %}"
+        style="width: 100%; box-sizing: border-box;"
+      />
+
+      <label style="display: block; margin-top: 6px; margin-bottom: 2px;">{% trans "To" %}</label>
+      <input
+        type="number"
+        name="{{ spec.parameter_name }}_to"
+        value="{{ request.GET|get_item:spec.parameter_name|add:'_to'|default:'' }}"
+        placeholder="{% trans 'Max' %}"
+        style="width: 100%; box-sizing: border-box;"
+      />
+
+      <button type="submit" style="margin-top: 6px; width: 100%;">
+        {% trans "Apply" %}
+      </button>
+
+      {% if request.GET|get_item:spec.parameter_name|add:'_from' or request.GET|get_item:spec.parameter_name|add:'_to' %}
+        <a href="?{% for key, value in request.GET.items %}{% if key != spec.parameter_name|add:'_from' and key != spec.parameter_name|add:'_to' %}{{ key }}={{ value }}&{% endif %}{% endfor %}"
+           style="display: block; margin-top: 4px; text-align: center;">
+          {% trans "Clear" %}
+        </a>
+      {% endif %}
+    </form>
+  </li>
+</ul>

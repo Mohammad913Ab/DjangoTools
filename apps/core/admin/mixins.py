@@ -15,6 +15,16 @@ import pytz
 
 
 class DateTimeMixin:
+    """Adds Jalali (Shamsi) formatted columns for datetime fields in list display.
+
+    Attributes:
+        datetime_fields (list): Field names to render as Jalali strings.
+        datetime_format (str): strftime format. Default: ``"%Y/%m/%d - %H:%M"``.
+
+    Example:
+        class ArticleAdmin(DateTimeMixin, admin.ModelAdmin):
+            datetime_fields = ["created_at", "published_at"]
+    """
     datetime_fields = []
     datetime_format = "%Y/%m/%d - %H:%M"
 
@@ -58,6 +68,16 @@ class DateTimeMixin:
 
 
 class ImagePreviewMixin:
+    """Injects ``<field>_preview`` readonly fields that render image thumbnails.
+
+    Attributes:
+        image_preview_fields (list): Field names to preview.
+        image_preview_width (int): Thumbnail width in pixels. Default: ``100``.
+
+    Example:
+        class ProductAdmin(ImagePreviewMixin, admin.ModelAdmin):
+            image_preview_fields = ["cover", "thumbnail"]
+    """
     image_preview_fields = []
     image_preview_width = 100
 
@@ -103,6 +123,15 @@ class ImagePreviewMixin:
 
 
 class AbsoluteUrlMixin:
+    """Adds an ``object_link`` readonly field linking to ``get_absolute_url()``.
+
+    The model must implement ``get_absolute_url()``. Falls back to ``"-"``
+    if the method is absent.
+
+    Example:
+        class PostAdmin(AbsoluteUrlMixin, admin.ModelAdmin):
+            readonly_fields = ["object_link"]
+    """
     absolute_url_field = "absolute_url"
 
     def object_link(self, obj):
@@ -129,6 +158,19 @@ class AbsoluteUrlMixin:
 
 
 class QRCodeMixin:
+    """Adds a ``qrcode_preview`` readonly field with an inline QR image and download link.
+
+    Generates a QR code from ``get_absolute_url()``. The model must implement
+    that method.
+
+    Attributes:
+        qrcode_size (int): Box size passed to ``qrcode.make``. Default: ``5``.
+
+    Example:
+        class EventAdmin(QRCodeMixin, admin.ModelAdmin):
+            readonly_fields = ["qrcode_preview"]
+    """
+
     qrcode_field_name = "qrcode_preview"
     qrcode_size = 5
 
@@ -175,6 +217,17 @@ class QRCodeMixin:
 
 
 class ExportCSVMixin:
+    """Adds an ``Export selected items as CSV`` bulk action.
+
+    Attributes:
+        export_csv_fields (list): Fields to include. Falls back to all model
+            fields when empty.
+
+    Example:
+        class OrderAdmin(ExportCSVMixin, admin.ModelAdmin):
+            export_csv_fields = ["id", "status", "total", "created_at"]
+    """
+
     export_csv_fields = []
 
     @admin.action(description=_("Export selected items as CSV"))
@@ -215,6 +268,16 @@ class ExportCSVMixin:
 
 
 class ReadonlyOnUpdateMixin:
+    """Makes specified fields readonly when editing an existing object.
+
+    Attributes:
+        readonly_on_update_fields (list): Fields to lock after creation.
+
+    Example:
+        class InvoiceAdmin(ReadonlyOnUpdateMixin, admin.ModelAdmin):
+            readonly_on_update_fields = ["invoice_number", "created_by"]
+    """
+
     readonly_on_update_fields = []
 
     def get_readonly_fields(self, request, obj=None):
@@ -227,6 +290,13 @@ class ReadonlyOnUpdateMixin:
 
 
 class SingletonAdminMixin:
+    """Enforces a single instance: blocks add, disables delete, and redirects
+    the changelist directly to the change form.
+
+    Example:
+        class SiteSettingsAdmin(SingletonAdminMixin, admin.ModelAdmin):
+            pass
+    """
     def has_add_permission(self, request):
         if self.model.objects.exists():
             return False
